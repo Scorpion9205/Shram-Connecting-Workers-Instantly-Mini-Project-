@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shram - Daily Wages Labour Hiring Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --deep-blue: #0A2463;
+            --royal-blue: #3E92CC;
+            --soft-grey: #F5F7FA;
+            --white: #FFFFFF;
+            --text-dark: #1E293B;
+            --text-light: #64748B;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --success: #10B981;
+            --error: #EF4444;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--soft-grey);
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--deep-blue);
+            text-decoration: none;
+            letter-spacing: -1px;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--royal-blue);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--royal-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-auth {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.8rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: none;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-login {
+            background: transparent;
+            color: var(--deep-blue);
+            border: 2px solid var(--deep-blue);
+        }
+
+        .btn-login:hover {
+            background: var(--deep-blue);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .btn-signup {
+            background: var(--royal-blue);
+            color: var(--white);
+            border: 2px solid var(--royal-blue);
+        }
+
+        .btn-signup:hover {
+            background: var(--deep-blue);
+            border-color: var(--deep-blue);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: var(--deep-blue);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        /* Page Container */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--soft-grey) 0%, #E0E7FF 100%);
+            padding: 5rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -15%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(62, 146, 204, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--deep-blue);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero {
+            padding: 1.3rem 3rem;
+            font-size: 1.2rem;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: var(--shadow-lg);
+            min-width: 200px;
+        }
+
+        .btn-hire {
+            background: var(--royal-blue);
+            color: var(--white);
+        }
+
+        .btn-hire:hover {
+            background: var(--deep-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(62, 146, 204, 0.3);
+        }
+
+        .btn-be-hired {
+            background: var(--white);
+            color: var(--deep-blue);
+            border: 3px solid var(--deep-blue);
+        }
+
+        .btn-be-hired:hover {
+            background: var(--deep-blue);
+            color: var(--white);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(10, 36, 99, 0.3);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 2rem;
+            background: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--deep-blue);
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--soft-grey);
+            padding: 2.5rem;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--royal-blue);
+            background: var(--white);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--royal-blue), var(--deep-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: rotate(360deg) scale(1.1);
+        }
+
+        .feature-card h3 {
+            color: var(--deep-blue);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 5rem 2rem;
+            background: var(--soft-grey);
+        }
+
+        .categories-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-card h3 {
+            color: var(--deep-blue);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .category-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Labour Profiles */
+        .labour-profiles {
+            padding: 5rem 2rem;
+            background: var(--white);
+        }
+
+        .profiles-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .profile-card {
+            background: var(--soft-grey);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .profile-avatar {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, var(--royal-blue), var(--deep-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--white);
+        }
+
+        .profile-info {
+            padding: 1.5rem;
+        }
+
+        .profile-name {
+            font-size: 1.3rem;
+            color: var(--deep-blue);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-role {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .profile-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .profile-wage {
+            color: var(--deep-blue);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--deep-blue);
+            color: var(--white);
+            padding: 3rem 2rem 1.5rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.4s ease;
+            position: relative;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--royal-blue), var(--deep-blue));
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 20px 20px 0 0;
+            position: relative;
+        }
+
+        .modal-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .modal-header p {
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 35px;
+            height: 35px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 50%;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-modal:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 2.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #E2E8F0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            background: var(--soft-grey);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--royal-blue);
+            box-shadow: 0 0 0 3px rgba(62, 146, 204, 0.1);
+            background: var(--white);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1.1rem;
+            background: var(--royal-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover {
+            background: var(--deep-blue);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #E2E8F0;
+        }
+
+        .form-footer a {
+            color: var(--royal-blue);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .form-footer a:hover {
+            color: var(--deep-blue);
+            text-decoration: underline;
+        }
+
+        /* Success/Error Messages */
+        .message {
+            display: none;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            text-align: center;
+            animation: slideDown 0.3s ease;
+        }
+
+        .message.success {
+            background: #D1FAE5;
+            color: #065F46;
+            border: 2px solid #10B981;
+        }
+
+        .message.error {
+            background: #FEE2E2;
+            color: #991B1B;
+            border: 2px solid #EF4444;
+        }
+
+        .message.active {
+            display: block;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links,
+            .nav-auth {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 70%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 5rem 2rem;
+                box-shadow: var(--shadow-lg);
+                transition: right 0.3s ease;
+                align-items: flex-start;
+            }
+
+            .nav-links.active,
+            .nav-auth.active {
+                right: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn-hero {
+                width: 100%;
+            }
+
+            .modal-content {
+                margin: 1rem;
+            }
+
+            .modal-body {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="scrollToSection('hero')">Shram</div>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a onclick="scrollToSection('hero')">Home</a></li>
+                <li><a onclick="scrollToSection('daily-wages')">Daily Wages</a></li>
+                <li><a onclick="scrollToSection('about')">About</a></li>
+                <li><a onclick="scrollToSection('contact')">Contact</a></li>
+            </ul>
+
+            <div class="nav-auth" id="navAuth">
+                <button class="btn btn-login" onclick="openModal('loginModal')">Login</button>
+                <button class="btn btn-signup" onclick="openModal('signupModal')">Sign Up</button>
+            </div>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div class="page active" id="home">
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-container">
+                <h1>Daily Wages Labour Hiring Made Simple</h1>
+                <p>Connect with skilled daily wage workers or find daily work opportunities in your area. Fast, reliable, and transparent.</p>
+                <div class="hero-buttons">
+                    <button class="btn-hero btn-hire" onclick="openModal('hireModal')">
+                        💼 Hire a Labour
+                    </button>
+                    <button class="btn-hero btn-be-hired" onclick="openModal('beHiredModal')">
+                        🛠️ Be Hired
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <h2 class="section-title">Why Choose Shram?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Quick Hiring</h3>
+                    <p>Find and hire daily wage workers within minutes. No lengthy processes or paperwork.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✓</div>
+                    <h3>Verified Workers</h3>
+                    <p>All workers are verified with proper documentation and background checks.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Fair Wages</h3>
+                    <p>Transparent daily wage rates with no hidden charges or commissions.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Easy to Use</h3>
+                    <p>Simple platform designed for everyone. No technical knowledge required.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="categories" id="daily-wages">
+            <h2 class="section-title">Daily Wages Labour Categories</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">🏗️</div>
+                    <h3>Construction Worker</h3>
+                    <p>Building, masonry, and construction work</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🧹</div>
+                    <h3>Cleaner</h3>
+                    <p>Home and office cleaning services</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🔧</div>
+                    <h3>Helper</h3>
+                    <p>General assistance and support work</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🧱</div>
+                    <h3>Mason</h3>
+                    <p>Brick laying and masonry work</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🎨</div>
+                    <h3>Painter</h3>
+                    <p>Wall painting and finishing work</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🚚</div>
+                    <h3>Loading Helper</h3>
+                    <p>Loading and unloading services</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Labour Profiles -->
+        <section class="labour-profiles">
+            <h2 class="section-title">Featured Daily Wage Workers</h2>
+            <div class="profiles-grid">
+                <div class="profile-card">
+                    <div class="profile-avatar">👷</div>
+                    <div class="profile-info">
+                        <div class="profile-name">Ramesh Kumar</div>
+                        <div class="profile-role">Construction Worker</div>
+                        <div class="profile-meta">
+                            <span>⭐ 4.8 (120)</span>
+                            <span class="profile-wage">₹600/day</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-card">
+                    <div class="profile-avatar">👨‍🔧</div>
+                    <div class="profile-info">
+                        <div class="profile-name">Suresh Patel</div>
+                        <div class="profile-role">Mason</div>
+                        <div class="profile-meta">
+                            <span>⭐ 4.9 (95)</span>
+                            <span class="profile-wage">₹700/day</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-card">
+                    <div class="profile-avatar">👨</div>
+                    <div class="profile-info">
+                        <div class="profile-name">Vijay Singh</div>
+                        <div class="profile-role">Painter</div>
+                        <div class="profile-meta">
+                            <span>⭐ 4.7 (87)</span>
+                            <span class="profile-wage">₹550/day</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-card">
+                    <div class="profile-avatar">👷‍♂️</div>
+                    <div class="profile-info">
+                        <div class="profile-name">Ravi Sharma</div>
+                        <div class="profile-role">Helper</div>
+                        <div class="profile-meta">
+                            <span>⭐ 4.6 (64)</span>
+                            <span class="profile-wage">₹500/day</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="features" id="about">
+            <h2 class="section-title">About Shram</h2>
+            <div style="max-width: 900px; margin: 0 auto; text-align: center; padding: 0 2rem;">
+                <p style="font-size: 1.15rem; color: var(--text-light); line-height: 1.9; margin-bottom: 2rem;">
+                    Shram is India's most trusted platform for daily wage labour hiring. We bridge the gap between employers seeking skilled workers and labourers looking for daily work opportunities. Our mission is to provide dignified employment to daily wage workers while ensuring employers get reliable, skilled labour.
+                </p>
+                <p style="font-size: 1.15rem; color: var(--text-light); line-height: 1.9; margin-bottom: 2rem;">
+                    Founded with the vision of transforming the unorganized daily wage labour market, Shram brings transparency, trust, and technology to an industry that has long needed modernization. We verify every worker, ensure fair wages, and provide a seamless hiring experience.
+                </p>
+            </div>
+            <div class="features-grid" style="margin-top: 3rem;">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Our Mission</h3>
+                    <p>To empower daily wage workers with dignified employment and help employers find reliable skilled labour instantly.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👁️</div>
+                    <h3>Our Vision</h3>
+                    <p>To become India's largest and most trusted daily wage labour hiring platform, bringing transparency to the industry.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💎</div>
+                    <h3>Our Values</h3>
+                    <p>Trust, transparency, fair wages, respect for workers, and commitment to quality service for all stakeholders.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="categories" id="contact">
+            <h2 class="section-title">Contact Us</h2>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+                    <div class="category-card">
+                        <div class="category-icon">📧</div>
+                        <h3>Email</h3>
+                        <p style="color: var(--deep-blue); font-weight: 600;">support@shram.in</p>
+                        <p style="margin-top: 0.5rem;">For general inquiries</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">📞</div>
+                        <h3>Phone</h3>
+                        <p style="color: var(--deep-blue); font-weight: 600;">+91 98765 43210</p>
+                        <p style="margin-top: 0.5rem;">Mon-Sat: 9 AM - 8 PM</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">📍</div>
+                        <h3>Address</h3>
+                        <p style="color: var(--deep-blue); font-weight: 600;">Mumbai, Maharashtra</p>
+                        <p style="margin-top: 0.5rem;">India - 400001</p>
+                    </div>
+                </div>
+                <div class="category-card" style="max-width: 600px; margin: 0 auto; text-align: left;">
+                    <h3 style="text-align: center; margin-bottom: 1.5rem;">Send us a Message</h3>
+                    <form onsubmit="handleContactForm(event)" style="display: flex; flex-direction: column; gap: 1rem;">
+                        <input type="text" placeholder="Your Name" required style="width: 100%; padding: 1rem; border: 2px solid #E2E8F0; border-radius: 10px; font-size: 1rem; font-family: 'Inter', sans-serif; background: var(--soft-grey);">
+                        <input type="email" placeholder="Your Email" required style="width: 100%; padding: 1rem; border: 2px solid #E2E8F0; border-radius: 10px; font-size: 1rem; font-family: 'Inter', sans-serif; background: var(--soft-grey);">
+                        <input type="tel" placeholder="Your Phone" required style="width: 100%; padding: 1rem; border: 2px solid #E2E8F0; border-radius: 10px; font-size: 1rem; font-family: 'Inter', sans-serif; background: var(--soft-grey);">
+                        <textarea placeholder="Your Message" required rows="4" style="width: 100%; padding: 1rem; border: 2px solid #E2E8F0; border-radius: 10px; font-size: 1rem; font-family: 'Inter', sans-serif; background: var(--soft-grey); resize: vertical;"></textarea>
+                        <button type="submit" style="background: var(--royal-blue); color: var(--white); padding: 1rem 2rem; border: none; border-radius: 10px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-section">
+                    <h3>Shram</h3>
+                    <p>India's leading platform for daily wage labour hiring. Connecting workers with opportunities.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a onclick="showPage('home')">Home</a></li>
+                        <li><a onclick="openModal('hireModal')">Hire Labour</a></li>
+                        <li><a onclick="openModal('beHiredModal')">Register as Worker</a></li>
+                        <li><a onclick="showPage('home')">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a>Construction Workers</a></li>
+                        <li><a>Masons</a></li>
+                        <li><a>Painters</a></li>
+                        <li><a>Helpers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li>📧 support@shram.in</li>
+                        <li>📞 +91 98765 43210</li>
+                        <li>📍 Mumbai, India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Shram. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome Back</h2>
+                <p>Login to your Shram account</p>
+                <button class="close-modal" onclick="closeModal('loginModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="message" id="loginMessage"></div>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="loginEmail">Email or Phone</label>
+                        <input type="text" id="loginEmail" placeholder="Enter your email or phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Login</button>
+                </form>
+                <div class="form-footer">
+                    <p>Don't have an account? <a onclick="switchModal('loginModal', 'signupModal')">Sign Up</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create Account</h2>
+                <p>Join Shram today</p>
+                <button class="close-modal" onclick="closeModal('signupModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="message" id="signupMessage"></div>
+                <form id="signupForm" onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPhone">Phone Number</label>
+                        <input type="tel" id="signupPhone" placeholder="Enter your phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email Address</label>
+                        <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" placeholder="Create a password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupRole">I want to</label>
+                        <select id="signupRole" required>
+                            <option value="">Select an option</option>
+                            <option value="hire">Hire Workers</option>
+                            <option value="work">Work as Daily Wage Labour</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-submit">Create Account</button>
+                </form>
+                <div class="form-footer">
+                    <p>Already have an account? <a onclick="switchModal('signupModal', 'loginModal')">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hire Modal -->
+    <div class="modal" id="hireModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Hire a Worker</h2>
+                <p>Tell us what you need</p>
+                <button class="close-modal" onclick="closeModal('hireModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="message" id="hireMessage"></div>
+                <form id="hireForm" onsubmit="handleHire(event)">
+                    <div class="form-group">
+                        <label for="hireName">Your Name</label>
+                        <input type="text" id="hireName" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hirePhone">Phone Number</label>
+                        <input type="tel" id="hirePhone" placeholder="Enter your phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hireLocation">Location</label>
+                        <input type="text" id="hireLocation" placeholder="Enter your location" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hireCategory">Worker Type</label>
+                        <select id="hireCategory" required>
+                            <option value="">Select worker type</option>
+                            <option value="construction">Construction Worker</option>
+                            <option value="cleaner">Cleaner</option>
+                            <option value="helper">Helper</option>
+                            <option value="mason">Mason</option>
+                            <option value="painter">Painter</option>
+                            <option value="loading">Loading Helper</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="hireDate">Required Date</label>
+                        <input type="date" id="hireDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hireWorkers">Number of Workers</label>
+                        <input type="number" id="hireWorkers" placeholder="How many workers needed?" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hireDetails">Work Details</label>
+                        <textarea id="hireDetails" placeholder="Describe the work to be done" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Submit Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Be Hired Modal -->
+    <div class="modal" id="beHiredModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Register as Worker</h2>
+                <p>Start earning with Shram</p>
+                <button class="close-modal" onclick="closeModal('beHiredModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="message" id="beHiredMessage"></div>
+                <form id="beHiredForm" onsubmit="handleBeHired(event)">
+                    <div class="form-group">
+                        <label for="workerName">Full Name</label>
+                        <input type="text" id="workerName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="workerPhone">Phone Number</label>
+                        <input type="tel" id="workerPhone" placeholder="Enter your phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="workerAge">Age</label>
+                        <input type="number" id="workerAge" placeholder="Enter your age" min="18" max="65" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="workerLocation">Location</label>
+                        <input type="text" id="workerLocation" placeholder="Enter your location" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="workerSkill">Primary Skill</label>
+                        <select id="workerSkill" required>
+                            <option value="">Select your skill</option>
+                            <option value="construction">Construction Work</option>
+                            <option value="cleaner">Cleaning</option>
+                            <option value="helper">General Helper</option>
+                            <option value="mason">Masonry</option>
+                            <option value="painter">Painting</option>
+                            <option value="loading">Loading/Unloading</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="workerExperience">Experience (in years)</label>
+                        <input type="number" id="workerExperience" placeholder="Years of experience" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="workerWage">Expected Daily Wage (₹)</label>
+                        <input type="number" id="workerWage" placeholder="Enter expected daily wage" min="300" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="workerDetails">About Yourself</label>
+                        <textarea id="workerDetails" placeholder="Tell us about your skills and experience" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Register Now</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        const navAuth = document.getElementById('navAuth');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+            navAuth.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a, .nav-auth button').forEach(item => {
+            item.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+                navAuth.classList.remove('active');
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Page navigation
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Scroll to section
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                const navHeight = document.getElementById('navbar').offsetHeight;
+                const sectionPosition = section.offsetTop - navHeight;
+                window.scrollTo({
+                    top: sectionPosition,
+                    behavior: 'smooth'
+                });
+            }
+            
+            // Close mobile menu if open
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('active');
+            navAuth.classList.remove('active');
+        }
+
+        // Modal functions
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            
+            // Clear messages
+            const message = modal.querySelector('.message');
+            if (message) {
+                message.classList.remove('active', 'success', 'error');
+            }
+        }
+
+        function switchModal(currentModalId, targetModalId) {
+            closeModal(currentModalId);
+            setTimeout(() => openModal(targetModalId), 300);
+        }
+
+        // Close modal when clicking outside
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal(modal.id);
+                }
+            });
+        });
+
+        // Form submission handlers
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            const messageEl = document.getElementById('loginMessage');
+
+            // Validation
+            if (!email || !password) {
+                showMessage(messageEl, 'Please fill in all fields', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showMessage(messageEl, 'Password must be at least 6 characters', 'error');
+                return;
+            }
+
+            // Success
+            showMessage(messageEl, 'Login successful! Welcome back to Shram.', 'success');
+            
+            // Simulate login and close modal after 2 seconds
+            setTimeout(() => {
+                closeModal('loginModal');
+                document.getElementById('loginForm').reset();
+            }, 2000);
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('signupName').value.trim();
+            const phone = document.getElementById('signupPhone').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value.trim();
+            const role = document.getElementById('signupRole').value;
+            const messageEl = document.getElementById('signupMessage');
+
+            // Validation
+            if (!name || !phone || !email || !password || !role) {
+                showMessage(messageEl, 'Please fill in all fields', 'error');
+                return;
+            }
+
+            if (phone.length < 10) {
+                showMessage(messageEl, 'Please enter a valid phone number', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showMessage(messageEl, 'Password must be at least 6 characters', 'error');
+                return;
+            }
+
+            // Success
+            const roleText = role === 'hire' ? 'employer' : 'worker';
+            showMessage(messageEl, `Account created successfully! Welcome to Shram as ${roleText}.`, 'success');
+            
+            // Close modal after 2 seconds
+            setTimeout(() => {
+                closeModal('signupModal');
+                document.getElementById('signupForm').reset();
+            }, 2000);
+        }
+
+        function handleHire(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('hireName').value.trim();
+            const phone = document.getElementById('hirePhone').value.trim();
+            const location = document.getElementById('hireLocation').value.trim();
+            const category = document.getElementById('hireCategory').value;
+            const date = document.getElementById('hireDate').value;
+            const workers = document.getElementById('hireWorkers').value;
+            const details = document.getElementById('hireDetails').value.trim();
+            const messageEl = document.getElementById('hireMessage');
+
+            // Validation
+            if (!name || !phone || !location || !category || !date || !workers || !details) {
+                showMessage(messageEl, 'Please fill in all fields', 'error');
+                return;
+            }
+
+            if (phone.length < 10) {
+                showMessage(messageEl, 'Please enter a valid phone number', 'error');
+                return;
+            }
+
+            // Check if date is not in the past
+            const selectedDate = new Date(date);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            if (selectedDate < today) {
+                showMessage(messageEl, 'Please select a future date', 'error');
+                return;
+            }
+
+            // Success
+            showMessage(messageEl, 'Request submitted successfully! We will connect you with suitable workers soon.', 'success');
+            
+            // Close modal after 2.5 seconds
+            setTimeout(() => {
+                closeModal('hireModal');
+                document.getElementById('hireForm').reset();
+            }, 2500);
+        }
+
+        function handleBeHired(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('workerName').value.trim();
+            const phone = document.getElementById('workerPhone').value.trim();
+            const age = document.getElementById('workerAge').value;
+            const location = document.getElementById('workerLocation').value.trim();
+            const skill = document.getElementById('workerSkill').value;
+            const experience = document.getElementById('workerExperience').value;
+            const wage = document.getElementById('workerWage').value;
+            const details = document.getElementById('workerDetails').value.trim();
+            const messageEl = document.getElementById('beHiredMessage');
+
+            // Validation
+            if (!name || !phone || !age || !location || !skill || !experience || !wage || !details) {
+                showMessage(messageEl, 'Please fill in all fields', 'error');
+                return;
+            }
+
+            if (phone.length < 10) {
+                showMessage(messageEl, 'Please enter a valid phone number', 'error');
+                return;
+            }
+
+            if (age < 18 || age > 65) {
+                showMessage(messageEl, 'Age must be between 18 and 65', 'error');
+                return;
+            }
+
+            if (wage < 300) {
+                showMessage(messageEl, 'Minimum wage should be ₹300', 'error');
+                return;
+            }
+
+            // Success
+            showMessage(messageEl, 'Registration successful! Your profile will be reviewed and activated within 24 hours.', 'success');
+            
+            // Close modal after 2.5 seconds
+            setTimeout(() => {
+                closeModal('beHiredModal');
+                document.getElementById('beHiredForm').reset();
+            }, 2500);
+        }
+
+        // Helper function to show messages
+        function showMessage(element, text, type) {
+            element.textContent = text;
+            element.className = `message ${type} active`;
+            
+            // Auto-hide error messages after 5 seconds
+            if (type === 'error') {
+                setTimeout(() => {
+                    element.classList.remove('active');
+                }, 5000);
+            }
+        }
+
+        // Set minimum date for hire form
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('hireDate').setAttribute('min', today);
+        });
+
+        // Handle contact form submission
+        function handleContactForm(event) {
+            event.preventDefault();
+            const form = event.target;
+            
+            // Show success message
+            alert('Thank you for contacting us! We will get back to you within 24 hours.');
+            
+            // Reset form
+            form.reset();
+        }
+
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
